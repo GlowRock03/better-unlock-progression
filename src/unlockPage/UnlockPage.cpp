@@ -51,7 +51,7 @@ CCNode* UnlockPage::createTier(int tier, int value) {
     /* Tier's Content */
 
     /* Moving Progress Text */
-    auto currentProgressText = CCLabelBMFont::create("", "bigFont.fnt");
+    auto currentProgressText = Label::create("", "bigFont.fnt");
     currentProgressText->setScale(0.35f);
     currentProgressText->setID("Progress-Text");
 
@@ -141,7 +141,7 @@ void UnlockPage::createRefreshButton() {
 
     CCMenuItemSpriteExtra* refreshButton;
     CCMenuItemSpriteExtra* supportMeButton;
-    CCLabelBMFont* refreshText = CCLabelBMFont::create("Refresh", "bigFont.fnt");
+    Label* refreshText = Label::create("Refresh", "bigFont.fnt");
     if (std::string(iconSprName).compare("friends_spr.png"_spr) == 0) {
 
         refreshButton = CCMenuItemSpriteExtra::create(
@@ -161,13 +161,13 @@ void UnlockPage::createRefreshButton() {
         supportLikeSpr->setScale(0.7f);
         supportSpr->addChild(supportLikeSpr);
 
-        auto supportText1 = CCLabelBMFont::create("Support", "bigFont.fnt");
+        auto supportText1 = Label::create("Support", "bigFont.fnt");
         supportText1->setID("Support-Test-1");
         supportText1->setPosition({23.5f, 19});
         supportText1->setScale(0.225f);
         supportSpr->addChild(supportText1);
 
-        auto supportText2 = CCLabelBMFont::create("Me", "bigFont.fnt");
+        auto supportText2 = Label::create("Me", "bigFont.fnt");
         supportText2->setID("Support-Test-2");
         supportText2->setPosition({23.5f, 12});
         supportText2->setScale(0.225f);

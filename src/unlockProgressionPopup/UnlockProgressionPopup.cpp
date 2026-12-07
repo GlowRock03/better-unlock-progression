@@ -113,9 +113,10 @@ bool UnlockProgressionPopup::init(const std::string& text) {
     m_totalPages = 21 - disabledSettings;
 
     if (m_totalPages == 0)  {
-        auto disableText = CCLabelBMFont::create(
+        auto disableText = Label::create(
             "You have disabled every page in the mod. Please enable a page.", "bigFont.fnt"
         );
+        disableText->setID("Disable-Text");
         disableText->setScale(0.3f);
         disableText->setPosition({233, 130});
         m_pageContainer->addChild(disableText);
@@ -139,7 +140,7 @@ void UnlockProgressionPopup::createBackgroundUI() {
     titleSpr->setScale(.4f);
     m_buttonMenu->addChild(titleSpr);
     
-    auto creatorTitle = CCLabelBMFont::create("By GlowRock", "goldFont.fnt");
+    auto creatorTitle = Label::create("By GlowRock", "goldFont.fnt");
     creatorTitle->setID("Water-Mark-Label");
     creatorTitle->setScale(.4f);
     auto creatorTitleButton = CCMenuItemSpriteExtra::create(

@@ -776,7 +776,7 @@ float Utilities::calculateYPosition(std::string type, int unlockNumOnPage, int p
     return position;
 }
 
-bool Utilities::placeUnlockable(CCObject* object, int value, CCLabelBMFont* currentProgressText, bool progressPlaced, CCNode* tierContainer, CCMenu* tierMenu, UnlockData* previousUnlockData, UnlockData* currentUnlockData, UnlockData* endOfPreviousTier, UnlockData* endOfTier, std::string specialPlacement) {
+bool Utilities::placeUnlockable(CCObject* object, int value, Label* currentProgressText, bool progressPlaced, CCNode* tierContainer, CCMenu* tierMenu, UnlockData* previousUnlockData, UnlockData* currentUnlockData, UnlockData* endOfPreviousTier, UnlockData* endOfTier, std::string specialPlacement) {
 
     auto sliderOutlineSpr = CCSprite::createWithSpriteFrameName("progressOutline.png"_spr);
     sliderOutlineSpr->setID("Progress-Outline");
@@ -786,7 +786,7 @@ bool Utilities::placeUnlockable(CCObject* object, int value, CCLabelBMFont* curr
     float ratio = (float)(value - std::stoi(previousUnlockData->numberString)) / (float)(std::stoi(currentUnlockData->numberString) - std::stoi(previousUnlockData->numberString));
     float scale = ratio >= 0.98f ? sliderBarSpr->getContentSize().width * 0.98f : sliderBarSpr->getContentSize().width * ratio;
     sliderBarSpr->setTextureRect(CCRectMake(0, 0, scale, sliderBarSpr->getContentSize().height));
-    auto unlockText = CCLabelBMFont::create(Utilities::addCommas(currentUnlockData->numberString.c_str()), "bigFont.fnt");
+    auto unlockText = Label::create(Utilities::addCommas(currentUnlockData->numberString.c_str()), "bigFont.fnt");
     unlockText->setID("Unlock-Text");
     auto lock = CCSprite::createWithSpriteFrameName("GJ_lockGray_001.png");
     lock->setID("Lock");
@@ -956,7 +956,7 @@ void Utilities::updatePage(int newValue, CCNode* pageNode, std::vector<UnlockDat
             }
 
             // Progress text
-            if (auto progressText = typeinfo_cast<CCLabelBMFont*>(node)) {
+            if (auto progressText = typeinfo_cast<Label*>(node)) {
                 if (progressText->getID() == "Progress-Text") {
 
                     bool progressPlaced = false;
