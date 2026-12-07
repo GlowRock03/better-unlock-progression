@@ -392,78 +392,6 @@ void SpecialPage::requestMostLiked(int page) {
     );
 }
 
-/*
-void SpecialPage::requestMostLiked(int page) {
-
-    log::info("Entered web request method");
-
-    // Send initial request to get total levels from server
-
-    mostLikedListener.bind([this, page](web::WebTask::Event* e) mutable {
-
-        if (web::WebResponse* value = e->getValue()) {
-            auto str = value->string().unwrap();
-            log::info("Response for Page {}: {}", page, str);
-
-            if (str == "Curl failed: Couldn't resolve host name") {
-
-                log::warn("No levels found!");
-                makeInfoPopup("Bad Response");
-                return;
-            } else if (str == "-1") {
-
-                log::warn("No levels found!");
-                makeInfoPopup("No Response");
-                return;   
-            } else if (value->code() == 1015) {
-
-                log::warn("Rate Limit!");
-                makeInfoPopup("Rate Limit");
-                return;
-            }
-
-            // Parse response
-            auto [levels, total, offset, amount] = parseResponse(str);
-
-            log::info("Parsed Levels: {}", fmt::join(levels, ", "));
-            log::info("Total: {}, Offset: {}, Amount: {}", total, offset, amount);
-
-            processLevels(levels, userId);
-
-            // Continue fetching pages if needed
-            if (offset + amount < total) {
-
-                log::info("Fetching next page... current size of vector is: {}", allLikes.size());
-                requestMostLiked(page + 1);
-            } else {
-                log::info("All levels fetched: {}", allLikes.size());
-                log::info("All likes: {}", fmt::join(allLikes, ", "));
-
-                int maxLikes = findMaxLikes();
-                log::info("The level with the most likes has {} likes.", maxLikes);
-                
-                Mod::get()->setSavedValue<int>(fmt::format("most-liked-{}", userId), maxLikes);
-
-                util->updatePage(maxLikes, pageNode, util->likesOnYourLevelUnlockDataList, iconSprName);
-
-                makeInfoPopup("Most Liked");
-            }
-
-        } else if (e->getProgress()) {
-            log::info("Fetching page {} in progress...", page);
-
-        } else if (e->isCancelled()) {
-            log::warn("Request for page {} was cancelled.", page);
-            makeInfoPopup("Unexpected");
-        }
-    });
-
-    // Send request for the given page
-    auto req = web::WebRequest().userAgent("").bodyString(fmt::format("secret=Wmfd2893gb7&type=5&page={}&str={}", page, userId));
-    auto task = req.post("http://www.boomlings.com/database/getGJLevels21.php");
-    mostLikedListener.setFilter(task);
-} */
-
 void SpecialPage::processLevels(const std::vector<std::string>& levelObjects, int userId) {
 
     std::vector<std::tuple<int, int>> levels;
@@ -508,7 +436,6 @@ int SpecialPage::findMaxLikes() {
 
     return *max_element(allLikes.begin(), allLikes.end());
 }
-
 
 void SpecialPage::requestCreatorPoints() {
 
@@ -572,48 +499,6 @@ void SpecialPage::requestCreatorPoints() {
         }
     );
 }
-/*
-void SpecialPage::requestCreatorPoints() {
-
-    creatorPointsListener.bind([this](web::WebTask::Event* e) {
-
-        if (web::WebResponse* value = e->getValue()) {
-            auto str = value->string().unwrap();        //I totally check this value before unwrapping :)
-            log::info("Response: {}", str);
-
-            if (str == "Curl failed: Couldn't resolve host name") {
-
-                log::warn("No creator points found!");
-                makeInfoPopup("Bad Response");
-                return;
-            } else if (value->code() == 1015) {
-
-                log::warn("Rate Limit!");
-                makeInfoPopup("Rate Limit");
-                return;
-            }
-
-            int creatorPoints = findCreatorPoints(str);
-            log::info("Extracted Creator Points: {}", creatorPoints);
-
-            Mod::get()->setSavedValue<int>(fmt::format("creator-points-{}", accountId), creatorPoints);
-
-            util->updatePage(creatorPoints, pageNode, util->creatorPointsUnlockDataList, iconSprName);
-
-            makeInfoPopup("Creator Points");
-
-        } else if (web::WebProgress* progress = e->getProgress()) {
-            log::info("{}", "progress");
-        } else if (e->isCancelled()) {
-            log::info("{}", "fail");
-            makeInfoPopup("Unexpected");
-        }
-    });
-
-    auto req = web::WebRequest().userAgent("").bodyString(fmt::format("secret=Wmfd2893gb7&targetAccountID={}", accountId));
-    auto task = req.post("http://www.boomlings.com/database/getGJUserInfo20.php");
-    creatorPointsListener.setFilter(task);
-} */
 
 int SpecialPage::findCreatorPoints(const std::string& fullResponse) {
 
