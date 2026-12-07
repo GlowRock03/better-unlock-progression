@@ -1,4 +1,6 @@
 # Better Unlock Progression Changelog
+## v1.3.0
+- Geode v6.1.0 / GD v2.2091
 ## v1.2.1
 - Crash prevention on Apple devices - all dynamic_cast changed into typeinfo_cast
 ## v1.2.0
